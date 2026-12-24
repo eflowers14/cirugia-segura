@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { procedures } from "@/content/procedures";
+import { ProcedureImage } from "@/components/procedure-image";
 import { getWhatsAppHref } from "@/lib/site";
 
 type ProcedurePageProps = {
@@ -44,13 +45,29 @@ export default async function ProcedureDetailPage({ params }: ProcedurePageProps
           <p className="eyebrow">{procedure.category}</p>
           <h1>{procedure.name}</h1>
           <p className="detail-lead">{procedure.summary}</p>
+          <figure className="detail-illustration">
+            <ProcedureImage
+              alt={procedure.imageAlt}
+              src={procedure.image}
+              variant="detail"
+            />
+            <figcaption>
+              Ilustración de referencia; no sustituye una evaluación ni sirve
+              para diagnosticar.
+            </figcaption>
+          </figure>
           <div className="detail-copy">
             <h2>Información general</h2>
             <p>{procedure.overview}</p>
+            <h2>Evaluación</h2>
+            <p>{procedure.evaluation}</p>
+            <h2>Opciones y cuidados</h2>
+            <p>{procedure.options}</p>
             <div className="detail-callout">
               <span aria-hidden="true">i</span>
-              Esta información es orientativa y no sustituye una valoración
-              profesional ni constituye una recomendación médica.
+              Si tienes síntomas intensos, empeoran rápidamente o te preocupan,
+              busca atención médica. Esta guía no sustituye una valoración
+              profesional ni constituye una recomendación individual.
             </div>
             <h2>Preguntas que puedes conversar</h2>
             <ul className="question-list">
@@ -58,6 +75,16 @@ export default async function ProcedureDetailPage({ params }: ProcedurePageProps
                 <li key={question}>
                   <span aria-hidden="true">+</span>
                   {question}
+                </li>
+              ))}
+            </ul>
+            <h2 className="source-heading">Fuentes para leer más</h2>
+            <ul className="source-list">
+              {procedure.sources.map((source) => (
+                <li key={source.url}>
+                  <a href={source.url} rel="noreferrer" target="_blank">
+                    {source.label} <span aria-hidden="true">↗</span>
+                  </a>
                 </li>
               ))}
             </ul>

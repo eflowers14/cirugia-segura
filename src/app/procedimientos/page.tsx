@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { procedures } from "@/content/procedures";
+import { ProcedureImage } from "@/components/procedure-image";
 
 export const metadata: Metadata = {
   title: "Procedimientos y cirugías",
@@ -27,6 +28,10 @@ export default function ProceduresPage() {
               href={`/procedimientos/${procedure.slug}`}
               key={procedure.slug}
             >
+              <ProcedureImage
+                alt={procedure.imageAlt}
+                src={procedure.image}
+              />
               <div className="procedure-card__top">
                 <span className="procedure-card__index">
                   {String(index + 1).padStart(2, "0")}
@@ -43,7 +48,7 @@ export default function ProceduresPage() {
         <p className="catalog-disclaimer">
           El contenido es informativo y no reemplaza una evaluación médica. La
           disponibilidad de servicios debe confirmarse directamente con el
-          centro.
+          centro. Las ilustraciones son educativas y no permiten diagnosticar.
         </p>
       </div>
     </section>

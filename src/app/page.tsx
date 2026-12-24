@@ -1,4 +1,6 @@
 import Link from "next/link";
+import Image from "next/image";
+import { ProcedureImage } from "@/components/procedure-image";
 import { procedures } from "@/content/procedures";
 import { site } from "@/lib/site";
 
@@ -36,23 +38,15 @@ export default function HomePage() {
               <span>Un primer paso para conversar con un profesional de salud.</span>
             </div>
           </div>
-          <div aria-label="Ilustración abstracta de cuidado y bienestar" className="hero-art" role="img">
-            <div className="hero-art__halo" />
-            <div className="hero-art__orb hero-art__orb--back" />
-            <div className="hero-art__orb hero-art__orb--front">
-              <span className="hero-art__plus">+</span>
-              <span className="hero-art__line" />
-            </div>
-            <div className="hero-art__leaf hero-art__leaf--one" />
-            <div className="hero-art__leaf hero-art__leaf--two" />
-            <div className="hero-art__card">
-              <span className="hero-art__card-icon">✳</span>
-              <span>
-                <strong>Información cercana</strong>
-                <small>A tu ritmo, con claridad</small>
-              </span>
-            </div>
-            <span className="hero-art__caption">CUIDADO CON PROPÓSITO · {site.location.toUpperCase()}</span>
+          <div aria-hidden="true" className="hero-art">
+            <Image
+              alt=""
+              className="hero-art__image"
+              fill
+              priority
+              sizes="(max-width: 680px) 100vw, 50vw"
+              src="/equipo-medico.webp"
+            />
           </div>
         </div>
       </section>
@@ -97,6 +91,10 @@ export default function HomePage() {
                 href={`/procedimientos/${procedure.slug}`}
                 key={procedure.slug}
               >
+                <ProcedureImage
+                  alt={procedure.imageAlt}
+                  src={procedure.image}
+                />
                 <div className="procedure-card__top">
                   <span className="procedure-card__index">0{index + 1}</span>
                   <span aria-hidden="true" className="procedure-card__arrow">↗</span>
@@ -109,8 +107,9 @@ export default function HomePage() {
             ))}
           </div>
           <p className="catalog-disclaimer">
-            Catálogo de referencia para desarrollo. Confirma los servicios
-            disponibles y la información vigente directamente con el centro.
+            Información general con fuentes de referencia. La evaluación, el
+            tratamiento y la disponibilidad de servicios deben confirmarse con
+            un profesional de salud.
           </p>
         </div>
       </section>
