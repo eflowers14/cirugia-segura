@@ -13,8 +13,16 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@fullcalendar/core": "^6.1.22",
+    "@fullcalendar/daygrid": "^6.1.22",
+    "@fullcalendar/interaction": "^6.1.22",
+    "@fullcalendar/luxon3": "^6.1.22",
+    "@fullcalendar/react": "^6.1.22",
+    "@fullcalendar/timegrid": "^6.1.22",
+    "@marsidev/react-turnstile": "^1.7.0",
     "@supabase/ssr": "^0.6.1",
-    "@supabase/supabase-js": "^2.57.0",
+    "@supabase/supabase-js": "2.57.0",
+    "luxon": "^3.7.2",
     "next": "16.5.3",
     "react": "^19.2.0",
     "react-dom": "^19.2.0"

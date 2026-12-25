@@ -29,8 +29,8 @@ export default function HomePage() {
               <Link className="button button--dark" href="/procedimientos">
                 Explorar procedimientos <span aria-hidden="true">↗</span>
               </Link>
-              <Link className="text-link" href="/contacto">
-                Conócenos <span aria-hidden="true">→</span>
+              <Link className="text-link" href="/citas">
+                Agenda una cita <span aria-hidden="true">→</span>
               </Link>
             </div>
             <div className="hero__note">

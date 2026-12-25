@@ -3,6 +3,7 @@ import Link from "next/link";
 const navigation = [
   { href: "/", label: "Inicio" },
   { href: "/procedimientos", label: "Procedimientos" },
+  { href: "/citas", label: "Citas" },
 ];
 
 export function SiteHeader() {
