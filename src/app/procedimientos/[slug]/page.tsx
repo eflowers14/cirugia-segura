@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { procedures } from "@/content/procedures";
 import { ProcedureImage } from "@/components/procedure-image";
 import { getWhatsAppHref } from "@/lib/site";
+import { getPageMetadata } from "@/lib/metadata";
 
 type ProcedurePageProps = {
   params: Promise<{ slug: string }>;
@@ -20,10 +21,11 @@ export async function generateMetadata({
   const procedure = procedures.find((item) => item.slug === slug);
 
   return procedure
-    ? {
+    ? getPageMetadata({
         title: procedure.name,
         description: procedure.summary,
-      }
+        path: `/procedimientos/${procedure.slug}`,
+      })
     : {};
 }
 

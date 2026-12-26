@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import { AppointmentsCalendar } from "@/components/appointments-calendar";
+import { getPageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = getPageMetadata({
   title: "Agenda una cita",
   description:
     "Consulta los horarios disponibles y solicita una cita con Cirugía Segura.",
-};
+  path: "/citas",
+});
 
 export default function AppointmentsPage() {
   const turnstileSiteKey =

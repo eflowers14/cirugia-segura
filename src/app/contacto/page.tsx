@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import { WhatsAppLink } from "@/components/whatsapp-link";
+import { getPageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = getPageMetadata({
   title: "Contacto",
   description: "Encuentra cómo comunicarte con Cirugía Segura.",
-};
+  path: "/contacto",
+});
 
 export default function ContactPage() {
   return (

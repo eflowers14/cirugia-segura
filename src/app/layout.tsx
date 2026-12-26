@@ -10,6 +10,32 @@ export const metadata: Metadata = {
     template: `%s | ${site.name}`,
   },
   description: site.description,
+  metadataBase: new URL(site.url),
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    type: "website",
+    locale: "es_EC",
+    siteName: site.name,
+    title: `${site.name} | Información clara, decisiones seguras`,
+    description: site.description,
+    url: site.url,
+    images: [
+      {
+        url: "/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: "Ilustración médica y mensaje de información clara de Cirugía Segura",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${site.name} | Información clara, decisiones seguras`,
+    description: site.description,
+    images: ["/opengraph-image"],
+  },
 };
 
 export default function RootLayout({

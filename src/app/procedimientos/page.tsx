@@ -2,12 +2,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { procedures } from "@/content/procedures";
 import { ProcedureImage } from "@/components/procedure-image";
+import { getPageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = getPageMetadata({
   title: "Procedimientos y cirugías",
   description:
-    "Explora información general de referencia sobre procedimientos y cirugías.",
-};
+    "Explora información general de referencia sobre procedimientos y cirugías, y prepara tus preguntas para conversar con un profesional de salud.",
+  path: "/procedimientos",
+});
 
 export default function ProceduresPage() {
   return (
