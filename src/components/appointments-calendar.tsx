@@ -15,6 +15,7 @@ import {
   useState,
   type FormEvent,
 } from "react";
+import { preconnect } from "react-dom";
 import Link from "next/link";
 import { getWhatsAppHref } from "@/lib/site";
 
@@ -88,6 +89,11 @@ export function AppointmentsCalendar({
   const calendarRef = useRef<FullCalendar>(null);
   const turnstileRef = useRef<TurnstileInstance>(null);
   const isRequestConfigured = bookingConfigured && Boolean(turnstileSiteKey);
+  if (isRequestConfigured) {
+    preconnect("https://challenges.cloudflare.com", {
+      crossOrigin: "anonymous",
+    });
+  }
   const [calendarStatus, setCalendarStatus] = useState<CalendarStatus>(
     isRequestConfigured ? "loading" : "error",
   );
