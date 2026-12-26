@@ -24,17 +24,8 @@ alter table public.appointment_requests enable row level security;
 revoke all on public.appointment_requests from public;
 revoke all on public.appointment_requests from anon, authenticated;
 grant usage on schema public to anon, authenticated;
-grant select on public.appointment_requests to anon, authenticated;
 grant select, insert, update on public.appointment_requests to service_role;
 
 drop policy if exists "Public can view active appointment slots"
   on public.appointment_requests;
-create policy "Public can view active appointment slots"
-  on public.appointment_requests
-  for select
-  to anon, authenticated
-  using (
-    status in ('pending', 'confirmed')
-    and appointment_date >= timezone('America/Guayaquil', now())::date
-  );
 

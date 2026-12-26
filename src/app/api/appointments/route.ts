@@ -1,6 +1,5 @@
 import type { EventInput } from "@fullcalendar/core";
 import { createAdminClient } from "@/lib/supabase/admin";
-import { createClient } from "@/lib/supabase/server";
 
 const appointmentStatuses = ["pending", "confirmed"] as const;
 const availableStartHours = new Set([
@@ -86,7 +85,11 @@ function nextDate(date: string) {
 }
 
 export async function GET(request: Request) {
-  if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY) {
+  if (
+    !process.env.NEXT_PUBLIC_SUPABASE_URL ||
+    !process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ||
+    !process.env.SUPABASE_SERVICE_ROLE_KEY
+  ) {
     return Response.json(
       { error: "El calendario aún no está configurado." },
       { status: 503 },
@@ -101,7 +104,7 @@ export async function GET(request: Request) {
     return Response.json({ error: "El rango de fechas no es válido." }, { status: 400 });
   }
 
-  const supabase = await createClient();
+  const supabase = createAdminClient();
   const { data, error } = await supabase
     .from("appointment_requests")
     .select("id, appointment_date, start_time, status")
@@ -195,10 +198,14 @@ export async function POST(request: Request) {
     payload === null ||
     !("appointment_date" in payload) ||
     !("start_time" in payload) ||
+    !("patient_name" in payload) ||
     !("turnstileToken" in payload) ||
     !isValidDate(payload.appointment_date) ||
     typeof payload.start_time !== "string" ||
     !availableStartHours.has(payload.start_time) ||
+    typeof payload.patient_name !== "string" ||
+    payload.patient_name.trim().length < 2 ||
+    payload.patient_name.trim().length > 80 ||
     typeof payload.turnstileToken !== "string" ||
     payload.turnstileToken.length === 0 ||
     payload.turnstileToken.length > 2048
@@ -232,7 +239,7 @@ export async function POST(request: Request) {
     );
   }
 
-  let turnstileResult: { success?: boolean; action?: string };
+  let turnstileResult: { success?: boolean; action?: string; hostname?: string };
   try {
     const verification = await fetch(
       "https://challenges.cloudflare.com/turnstile/v0/siteverify",
@@ -265,7 +272,12 @@ export async function POST(request: Request) {
     );
   }
 
-  if (!turnstileResult.success || turnstileResult.action !== "appointment_request") {
+  const requestHostname = new URL(request.url).hostname;
+  if (
+    !turnstileResult.success ||
+    turnstileResult.action !== "appointment_request" ||
+    turnstileResult.hostname !== requestHostname
+  ) {
     return Response.json(
       { error: "La verificación expiró o no fue válida. Inténtalo otra vez." },
       { status: 400 },
@@ -275,6 +287,7 @@ export async function POST(request: Request) {
   const supabase = createAdminClient();
   const { error } = await supabase.from("appointment_requests").insert({
     appointment_date: payload.appointment_date,
+    patient_name: payload.patient_name.trim(),
     start_time: payload.start_time,
     status: "pending",
   });

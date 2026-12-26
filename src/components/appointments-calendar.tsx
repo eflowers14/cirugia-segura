@@ -172,6 +172,7 @@ export function AppointmentsCalendar({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           appointment_date: selectedSlot.date,
+          patient_name: patientName.trim(),
           start_time: selectedSlot.time,
           turnstileToken,
         }),
@@ -354,8 +355,8 @@ export function AppointmentsCalendar({
                 value={patientName}
               />
               <p className="appointment-dialog__privacy">
-                Tu nombre no se guarda en el calendario; solo se incluirá en el
-                texto de WhatsApp que tú decides enviar.
+                Tu nombre se guarda junto a la solicitud para que el doctor
+                pueda identificarla y responderte. No incluyas información médica.
               </p>
               {turnstileSiteKey && (
                 <div className="appointment-dialog__verification">
