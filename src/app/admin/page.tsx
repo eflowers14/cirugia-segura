@@ -3,6 +3,7 @@ import { AppointmentsAdmin } from "@/components/appointments-admin";
 
 export const metadata: Metadata = {
   title: "Gestión de citas",
+  alternates: { canonical: "/admin" },
   robots: { index: false, follow: false },
 };
 

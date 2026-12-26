@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { BrandMark } from "@/components/brand-mark";
 
 const navigation = [
   { href: "/", label: "Inicio" },
@@ -11,9 +12,7 @@ export function SiteHeader() {
     <header className="site-header">
       <div className="site-header__inner">
         <Link aria-label="Cirugía Segura, inicio" className="brand" href="/">
-          <span aria-hidden="true" className="brand__mark">
-            +
-          </span>
+          <BrandMark />
           <span className="brand__name">
             Cirugía <strong>Segura</strong>
           </span>

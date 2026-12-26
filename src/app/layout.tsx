@@ -6,7 +6,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: {
-    default: `${site.name} | Información clara, decisiones seguras`,
+    default: `${site.name} | ${site.slogan}`,
     template: `%s | ${site.name}`,
   },
   description: site.description,
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     type: "website",
     locale: "es_EC",
     siteName: site.name,
-    title: `${site.name} | Información clara, decisiones seguras`,
+    title: `${site.name} | ${site.slogan}`,
     description: site.description,
     url: site.url,
     images: [
@@ -26,13 +26,13 @@ export const metadata: Metadata = {
         url: "/opengraph-image",
         width: 1200,
         height: 630,
-        alt: "Ilustración médica y mensaje de información clara de Cirugía Segura",
+        alt: "Cirugía precisa, recuperación segura con el Dr. Msc. Enrique Flores",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: `${site.name} | Información clara, decisiones seguras`,
+    title: `${site.name} | ${site.slogan}`,
     description: site.description,
     images: ["/opengraph-image"],
   },

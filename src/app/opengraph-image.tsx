@@ -5,7 +5,7 @@ import { site } from "@/lib/site";
 
 export const runtime = "nodejs";
 export const alt =
-  "Cirugía Segura: información clara sobre procedimientos y cirugías en Ecuador";
+  "Cirugía Segura: cirugía precisa, recuperación segura con el Dr. Msc. Enrique Flores";
 export const size = {
   width: 1200,
   height: 630,
@@ -13,10 +13,12 @@ export const size = {
 export const contentType = "image/png";
 
 export default async function OpenGraphImage() {
-  const illustration = await readFile(
-    join(process.cwd(), "public", "equipo-medico-og.png"),
-  );
+  const [illustration, emblem] = await Promise.all([
+    readFile(join(process.cwd(), "public", "equipo-medico-og.png")),
+    readFile(join(process.cwd(), "public", "emblema-social.png")),
+  ]);
   const imageSource = `data:image/png;base64,${illustration.toString("base64")}`;
+  const emblemSource = `data:image/png;base64,${emblem.toString("base64")}`;
 
   return new ImageResponse(
     (
@@ -50,23 +52,12 @@ export default async function OpenGraphImage() {
               marginBottom: "32px",
             }}
           >
-            <div
-              style={{
-                width: "48px",
-                height: "48px",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                borderRadius: "14px",
-                backgroundColor: "#193d36",
-                color: "#b9d8c8",
-                fontSize: "40px",
-                fontWeight: 700,
-                lineHeight: 1,
-              }}
-            >
-              +
-            </div>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              alt=""
+              src={emblemSource}
+              style={{ width: "48px", height: "48px", objectFit: "contain" }}
+            />
             <div style={{ display: "flex", flexDirection: "column" }}>
               <span style={{ fontSize: "21px", fontWeight: 700 }}>
                 {site.name}
@@ -80,7 +71,7 @@ export default async function OpenGraphImage() {
                   textTransform: "uppercase",
                 }}
               >
-                Atención e información en {site.location}
+                {site.doctor} · {site.location}
               </span>
             </div>
           </div>
@@ -94,9 +85,9 @@ export default async function OpenGraphImage() {
               lineHeight: 1.05,
             }}
           >
-            <span>Tu salud merece</span>
+            <span>Cirugía precisa,</span>
             <span style={{ color: "#347b68", fontStyle: "italic" }}>
-              decisiones claras.
+              recuperación segura.
             </span>
           </div>
           <p
@@ -108,8 +99,8 @@ export default async function OpenGraphImage() {
               lineHeight: 1.45,
             }}
           >
-            Conoce opciones de procedimientos y cirugías con información cercana
-            y clara.
+            Información clara para conversar con tu equipo de salud y preparar
+            tus preguntas.
           </p>
         </div>
         <div

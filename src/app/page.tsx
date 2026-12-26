@@ -14,16 +14,16 @@ export default function HomePage() {
           <div className="hero__copy">
             <p className="eyebrow">
               <span aria-hidden="true" className="eyebrow__dot" />
-              Atención e información en {site.location}
+              {site.doctor} · {site.location}
             </p>
             <h1>
-              Tu salud merece
+              Cirugía precisa,
               <br />
-              <em>decisiones claras.</em>
+              <em>recuperación segura.</em>
             </h1>
             <p className="hero__description">
-              Conoce opciones de procedimientos y cirugías con información
-              cercana, clara y pensada para ayudarte a dar el siguiente paso.
+              Recibe información clara sobre tus opciones quirúrgicas y prepara
+              tus preguntas para conversar con tu equipo de salud.
             </p>
             <div className="hero__actions">
               <Link className="button button--dark" href="/procedimientos">
@@ -45,7 +45,7 @@ export default function HomePage() {
               fill
               priority
               sizes="(max-width: 680px) 100vw, 50vw"
-              src="/equipo-medico.webp"
+              src="/equipo-quirurgico.webp"
             />
           </div>
         </div>
